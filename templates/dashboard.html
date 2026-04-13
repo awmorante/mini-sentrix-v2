@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini Sentrix Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #111;
+            color: #eee;
+            padding: 20px;
+        }
+
+        .card {
+            background: #1e1e1e;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #444;
+        }
+
+        .ai { border-left-color: #4caf50; }
+        .rules { border-left-color: #2196f3; }
+        .fallback { border-left-color: #ff9800; }
+
+        .score {
+            color: #aaa;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>🧠 Mini Sentrix - Decision Dashboard</h2>
+
+{% for r in rows %}
+
+<div class="card {{ r[4] }}">
+    <b>{{ r[1] }}</b><br>
+
+    Tipo: {{ r[2] }}<br>
+    Prioridad: {{ r[3] }}<br>
+    Estado: {{ r[6] }}<br>
+    Modo: {{ r[4] }}<br>
+
+    <div class="score">
+        AI Score: {{ r[5] }}
+    </div>
+</div>
+
+{% endfor %}
+
+</body>
+</html>

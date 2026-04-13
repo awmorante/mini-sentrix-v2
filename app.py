@@ -67,6 +67,23 @@ def update_status(id, status):
     conn.close()
 
     return redirect("/")
+    
+@app.route("/dashboard")
+def dashboard():
+    conn = get_db()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT id, title, tipo, prioridad, mode, ai_score, status
+        FROM incidents
+        ORDER BY id DESC
+        LIMIT 20
+    """)
+
+    rows = cursor.fetchall()
+    conn.close()
+
+    return render_template("dashboard.html", rows=rows)    
 
 
 if __name__ == "__main__":
